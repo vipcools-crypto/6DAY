@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>收藏夹死链清理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="panel">
+  <div class="panel-head">
+    <div class="brand">
+      <div class="brand-icon">✓</div>
+      <div>
+        <h1>收藏夹死链清理</h1>
+        <p>选择文件夹 → 检测网址可达性 → 一键删除失效链接（仅在本机浏览器内运行）</p>
+      </div>
+    </div>
+    <div>
+      <button class="btn sm" id="btnExportAll">导出全部书签备份</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- 左侧文件夹树 -->
+    <div class="card">
+      <div class="card-hd">
+        <span>选择收藏夹文件夹</span>
+        <button class="btn ghost sm" id="btnTreeToggle" style="font-weight:400;color:var(--t3)">全部收起</button>
+      </div>
+      <div class="tree" id="tree"></div>
+    </div>
+
+    <!-- 右侧主区 -->
+    <div>
+      <div class="card">
+        <div class="card-bd">
+          <div class="opts">
+            <label class="opt">当前检测：<select id="folderLabel"></select></label>
+            <label class="opt"><input type="checkbox" id="includeSub" checked> 包含子文件夹</label>
+            <label class="opt">超时 <input type="number" id="timeout" value="8" min="1" max="30"> 秒</label>
+            <label class="opt">并发 <input type="number" id="workers" value="10" min="1" max="20"></label>
+            <button class="btn primary" id="btnStart" style="margin-left:auto">开始检测</button>
+            <button class="btn" id="btnStop" style="display:none">停止</button>
+          </div>
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar"><i id="progressFill"></i></div>
+            <div class="progress-txt"><span id="progressMsg">正在检测…</span><span id="progressNum"></span></div>
+          </div>
+          <div class="stats" id="stats" style="display:none">
+            <div class="stat"><b id="sTotal">0</b><span>总网址</span></div>
+            <div class="stat ok"><b id="sOk">0</b><span>可访问</span></div>
+            <div class="stat dead"><b id="sDead">0</b><span>失效 / 无法连接</span></div>
+            <div class="stat restricted"><b id="sRestricted">0</b><span>访问受限</span></div>
+            <div class="stat error"><b id="sError">0</b><span>服务异常</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="toolbar">
+          <div class="filters" id="filters">
+            <button class="filter on" data-f="all">全部</button>
+            <button class="filter" data-f="bad">不可访问</button>
+            <button class="filter" data-f="dead">失效 / 无法连接</button>
+            <button class="filter" data-f="restricted">访问受限</button>
+            <button class="filter" data-f="error">服务异常</button>
+            <button class="filter" data-f="ok">可访问</button>
+          </div>
+          <div>
+            <input class="search" id="search" placeholder="搜索标题或网址…">
+          </div>
+        </div>
+        <div class="result-head" id="resultHead" style="display:none">
+          <div><input type="checkbox" id="checkAll" title="全选当前列表"></div>
+          <div>状态</div><div>标题 / 网址</div><div>失败原因</div><div style="text-align:right">操作</div>
+        </div>
+        <div class="result-list" id="resultList">
+          <div class="empty"><div class="big">📁</div>在左侧选择一个文件夹，然后点击「开始检测」</div>
+        </div>
+        <div class="foot" id="foot" style="display:none">
+          <div class="foot-left">
+            <div class="foot-note">已勾选 <b id="selCount">0</b> 条</div>
+            <label class="foot-backup" title="勾选后，删除完成会下载一份 HTML 备份文件，可在浏览器重新导入恢复">
+              <input type="checkbox" id="downloadBackup"> 删除后下载备份
+            </label>
+          </div>
+          <div>
+            <button class="btn sm" id="btnBackupBad">导出不可访问清单</button>
+            <button class="btn danger sm" id="btnDelete" disabled>一键删除已勾选</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        说明：检测使用真实网络请求（先 HEAD，必要时回退 GET），「需要登录 / 403 / 429」单独归为访问受限，默认不勾选删除，避免误删需登录的站内书签；「页面不存在、域名无法解析、连接超时、连接被拒绝、SSL 错误」归为失效。所有检测与删除均在本机完成，不经过任何服务器。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="checker.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

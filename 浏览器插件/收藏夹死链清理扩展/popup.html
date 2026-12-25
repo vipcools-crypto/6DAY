@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>收藏夹死链清理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+<div class="popup">
+  <div class="popup-title"><span class="brand-icon">✓</span>收藏夹死链清理</div>
+  <label>选择要检测的文件夹</label>
+  <select id="folder"></select>
+  <label class="opt" style="margin-top:10px"><input type="checkbox" id="includeSub" checked> 包含子文件夹</label>
+  <button class="btn primary" id="btnGo">开始检测并打开面板</button>
+  <div class="row-inline">
+    <button class="btn sm" id="btnPanel" style="width:100%">打开完整面板</button>
+  </div>
+  <div class="popup-meta" id="meta">正在读取收藏夹…</div>
+</div>
+<script src="checker.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

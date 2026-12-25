@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "收藏夹死链清理",
+  "version": "1.0.0",
+  "description": "检测浏览器收藏夹指定文件夹中的网址是否可正常访问，列出失效链接并一键删除。",
+  "permissions": ["bookmarks", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "收藏夹死链清理"
+  }
+}
